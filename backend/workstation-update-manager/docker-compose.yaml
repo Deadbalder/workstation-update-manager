@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: workstation-update-db
+    restart: always
+    environment:
+      POSTGRES_DB: workstation_update_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - workstation:/var/lib/postgresql/data
+    networks:
+      - workstation-network
+
+  workstation-manager:
+    image: workstation-update-manager:0.0.1
+    container_name: workstation-update-manager
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/workstation_update_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    networks:
+      - workstation-network
+
+networks:
+  workstation-network:
+
+volumes:
+  workstation:

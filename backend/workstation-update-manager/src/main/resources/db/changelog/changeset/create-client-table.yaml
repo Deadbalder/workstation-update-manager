@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: '1'
+      author: Dima Burmistrov
+      changes:
+        - createTable:
+            tableName: client
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: ip_address
+                  type: VARCHAR(45)
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+              - column:
+                  name: last_seen
+                  type: TIMESTAMP
+              - column:
+                  name: os
+                  type: VARCHAR(100)
